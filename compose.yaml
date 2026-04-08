@@ -1,0 +1,15 @@
+services:
+  nginx:
+    image: nginx
+    ports:
+      - 8080:80
+    volumes:
+      - ./nginx.config:/etc/nginx/nginx.conf
+    depends_on:
+      - app1
+      - app2
+  
+  app1:
+    build: ./backend1
+  app2:
+    build: ./backend2
